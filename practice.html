@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online MCQ Test | Samir Hub</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.test-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 25px;
+}
+.question {
+    background: white;
+    padding: 22px;
+    margin: 20px 0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #0001;
+}
+.question label {
+    display: block;
+    padding: 10px;
+    margin: 8px 0;
+    background: #f1f5fb;
+    border-radius: 7px;
+    cursor: pointer;
+}
+.question label:hover {
+    background: #dceeff;
+}
+#result {
+    background: #e1f5e9;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+    display: none;
+}
+.test-button {
+    background: #174ea6;
+    color: white;
+    border: 0;
+    padding: 14px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">Samir<span>Hub</span></div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="practice.html">Practice Test</a>
+    </nav>
+</header>
+
+<div class="test-container">
+    <h1>English MCQ Practice Test</h1>
+    <p>Choose the correct answer for each question.</p>
+
+    <form id="quiz">
+
+        <div class="question">
+            <h3>1. What is the plural of Child?</h3>
+            <label><input type="radio" name="q1" value="a"> Childs</label>
+            <label><input type="radio" name="q1" value="b"> Children</label>
+            <label><input type="radio" name="q1" value="c"> Childes</label>
+            <label><input type="radio" name="q1" value="d"> Childrens</label>
+        </div>
+
+        <div class="question">
+            <h3>2. Choose the synonym of Happy.</h3>
+            <label><input type="radio" name="q2" value="a"> Sad</label>
+            <label><input type="radio" name="q2" value="b"> Angry</label>
+            <label><input type="radio" name="q2" value="c"> Joyful</label>
+            <label><input type="radio" name="q2" value="d"> Tired</label>
+        </div>
+
+        <div class="question">
+            <h3>3. Which is a noun?</h3>
+            <label><input type="radio" name="q3" value="a"> Quickly</label>
+            <label><input type="radio" name="q3" value="b"> Beautiful</label>
+            <label><input type="radio" name="q3" value="c"> Running</label>
+            <label><input type="radio" name="q3" value="d"> Book</label>
+        </div>
+
+        <div class="question">
+            <h3>4. What is the opposite of Ancient?</h3>
+            <label><input type="radio" name="q4" value="a"> Modern</label>
+            <label><input type="radio" name="q4" value="b"> Old</label>
+            <label><input type="radio" name="q4" value="c"> Historic</label>
+            <label><input type="radio" name="q4" value="d"> Past</label>
+        </div>
+
+        <button class="test-button" type="submit">
+            Submit Test
+        </button>
+
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<footer>
+    <p>© 2026 Samir Education Hub</p>
+</footer>
+
+<script>
+const answers = {
+    q1: "b",
+    q2: "c",
+    q3: "d",
+    q4: "a"
+};
+
+document.getElementById("quiz").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let score = 0;
+    let total = Object.keys(answers).length;
+
+    for (let question in answers) {
+        let selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (selected && selected.value === answers[question]) {
+            score++;
+        }
+    }
+
+    let result = document.getElementById("result");
+    result.style.display = "block";
+    result.innerHTML =
+        "<h2>Your Result</h2>" +
+        "<h3>Score: " + score + " / " + total + "</h3>" +
+        "<p>Correct answers: " + score + "</p>" +
+        "<p>Incorrect or unanswered: " + (total-score) + "</p>";
+
+    result.scrollIntoView({behavior: "smooth"});
+});
+</script>
+
+</body>
+</html>
